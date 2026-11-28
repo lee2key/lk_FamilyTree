@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self' file:; style-src 'self' 'unsafe-inline' file:; img-src 'self' blob: data: file:; connect-src 'none'; object-src 'none'; base-uri 'none'"><title>lk_FamilyTree — редактор GEDCOM</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header>
+  <strong class="brand">lk_FamilyTree</strong>
+  <nav id="tree-toolbar" class="top-tools" hidden aria-label="Инструменты дерева"><div class="search-wrap"><svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="14" cy="10" r="6.5"/><path d="m9.4 14.6-5.7 5.7"/></svg><input id="search" aria-label="Поиск человека" placeholder="Поиск человека" autocomplete="off"><div id="results" hidden></div></div><button id="photos">Обновить фото</button><div class="toolbar-edits"><button id="add-person" hidden>＋ Человек</button><button id="add-family" hidden>＋ Семья</button></div></nav>
+  <div class="project-tools">
+    <button id="project-menu" hidden>Проект</button><button id="open" hidden>Импорт GEDCOM</button><button id="save" disabled hidden>Сохранить</button>
+  </div>
+  <input id="file" type="file" accept=".ged,.gedcom" hidden>
+</header>
+<div id="workspace">
+<main id="viewport" tabindex="0" aria-label="Семейное дерево. Перетаскивайте фон для перемещения"><div id="scene"><svg id="lines" xmlns="http://www.w3.org/2000/svg"></svg><div id="cards"></div></div></main>
+<section id="welcome"><h1>Семейное дерево</h1><p>Выберите папку, где будут храниться дерево и фотографии.</p>
+<div class="project-actions"><button id="welcome-create" class="primary">Создать папку с деревом</button><button id="welcome-open">Открыть папку с деревом</button></div>
+<small>Офлайн · папки доступны в Chrome и Edge</small></section>
+<section id="project-empty" hidden><h2>Дерево пока пустое</h2><div class="project-actions"><button id="empty-person" class="primary">Добавить первого человека</button><button id="empty-import">Импорт GEDCOM</button></div></section>
+<aside id="details" hidden aria-label="Карточка родственника">
+  <div id="details-content" tabindex="0"></div>
+  <button class="close" id="close-details" aria-label="Закрыть карточку">×</button>
+</aside>
+<section id="blood-filters" hidden aria-labelledby="blood-filters-title">
+  <h2 id="blood-filters-title">Фильтры</h2>
+  <label><input type="checkbox" id="blood-ancestors" checked><span class="filter-icon" aria-hidden="true">↑</span>Кровные предки</label>
+  <label><input type="checkbox" id="blood-descendants" checked><span class="filter-icon" aria-hidden="true">↓</span>Кровные потомки</label>
+  <label><input type="checkbox" id="blood-peers" checked><span class="filter-icon" aria-hidden="true">↔</span>Кровные сверстники</label>
+  <label><input type="checkbox" id="blood-spouses"><span class="filter-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20 4.8 13a4.3 4.3 0 0 1 6.1-6.1L12 8l1.1-1.1a4.3 4.3 0 0 1 6.1 6.1Z"/></svg></span>Партнёры</label>
+  <label><input type="checkbox" id="blood-partial"><span class="filter-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v16M5 8l14 8M5 16l14-8"/></svg></span>Частичная связь</label>
+  <button id="reset-blood-filters" type="button">Сбросить фильтры</button>
+</section>
+<div class="corner-tools">
+  <button id="help" title="Как пользоваться" aria-label="Как пользоваться"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9a3 3 0 1 1 4.8 2.4c-1.2.9-1.8 1.5-1.8 3.1M12 18h.01"/></svg></button>
+  <div id="tree-zoom" class="zoom" hidden>
+    <button id="minus" title="Уменьшить" aria-label="Уменьшить"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button>
+    <span id="scale" title="Масштаб дерева">100%</span>
+    <button id="plus" title="Увеличить" aria-label="Увеличить"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button>
+    <button id="fit" title="Показать всё дерево" aria-label="Показать всё дерево"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5H5v4m10-4h4v4M5 15v4h4m10-4v4h-4"/></svg></button>
+  </div>
+</div>
+<div id="toast" role="status" hidden></div>
+</div>
+<dialog id="help-dialog"><button id="close-help" class="close" aria-label="Закрыть справку">×</button><h2>Работа с проектом</h2><p>Создайте папку проекта или откройте существующую в Chrome или Edge. Редактор ищет GEDCOM в корне папки и фотографии в её подпапках.</p><p>«Импорт GEDCOM» копирует выбранный файл в проект. Можно также перетащить GEDCOM в окно после выбора папки. «Сохранить» на верхней панели записывает изменения в файл проекта.</p><p>Добавленные портреты копируются в подпапку photos. Если вы добавили изображения в папку вручную, нажмите «Обновить фото».</p><p>Колёсико мыши меняет масштаб. Удерживайте левую или среднюю кнопку мыши, чтобы перемещать дерево. Нажмите на карточку, чтобы открыть данные человека.</p></dialog>
+<dialog id="project-menu-dialog" aria-labelledby="project-title"><form method="dialog"><button class="close" aria-label="Закрыть">×</button><h2 id="project-title">Папка проекта</h2><div class="project-actions"><button type="button" id="project-create" class="primary">Создать папку с деревом</button><button type="button" id="project-open">Открыть папку с деревом</button></div></form></dialog>
+<dialog id="project-file-dialog" aria-labelledby="project-file-title"><form method="dialog"><h2 id="project-file-title">Выберите GEDCOM</h2><p>В папке найдено несколько файлов дерева.</p><p><select id="project-file-choice" aria-label="Файл GEDCOM"></select></p><div class="project-actions"><button value="cancel">Отмена</button><button value="open" class="primary">Открыть</button></div></form></dialog>
+<dialog id="edit-dialog" aria-labelledby="edit-title">
+<form id="edit-form"><h2 id="edit-title"></h2><div id="edit-fields"></div><p id="edit-error" role="alert"></p>
+<div class="dialog-actions"><button type="button" id="edit-remove" hidden>Удалить</button><button type="button" id="edit-cancel">Отмена</button><button type="submit" class="primary">Сохранить</button></div></form>
+</dialog>
+<script src="core.js"></script><script src="edit-core.js"></script><script src="app.js"></script><script src="editor.js"></script></body></html>
